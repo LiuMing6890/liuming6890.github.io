@@ -132,8 +132,56 @@
       opacity: 0.9;
     }
 
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      background: linear-gradient(120deg, rgba(138, 180, 255, 0.2), rgba(240, 167, 255, 0.16));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(90, 120, 220, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .link__arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+
+    .link:hover .link__arrow,
+    .link:focus-visible .link__arrow {
+      transform: translateX(4px);
+    }
+
     .footer {
-      margin: 22px 0 0;
+      margin: 18px 0 0;
       font-size: 14px;
       letter-spacing: 0.16em;
       color: var(--muted);
@@ -153,6 +201,9 @@
     <p class="eyebrow">Personal Homepage</p>
     <h1>欢迎来到<span>刘铭</span>的个人主页</h1>
     <div class="rule" aria-hidden="true"></div>
+    <nav class="links" aria-label="个人主页链接">
+      <a class="link" href="/blog">博客<span class="link__arrow" aria-hidden="true">→</span></a>
+    </nav>
     <p class="footer">很高兴与你相遇</p>
   </main>
 </body>
